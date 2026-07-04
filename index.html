@@ -139,6 +139,14 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
   .registry-item .item-meta p{font-size:12px;}
   .registry-top{gap:10px;}
   .stat-list{grid-template-columns:1fr;}
+
+  /* Compact variant for smaller overview tiles */
+  .stat-list.compact{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px;align-items:stretch}
+  .stat-list.compact .stat-item{padding:8px;min-height:90px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+  .stat-list.compact .stat-item .stat-label{font-size:10px;font-weight:700;color:var(--text1)}
+  .stat-list.compact .stat-item .stat-value{font-size:18px;font-weight:800}
+  .stat-list.compact .stat-item{transition:transform .12s,box-shadow .12s}
+  .stat-list.compact .stat-item.selected{transform:translateY(-4px);box-shadow:0 12px 28px rgba(11,122,71,.08);border-color:rgba(11,122,71,.12)}
 }
 
 /* ── Hero ── */
@@ -260,6 +268,31 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
   color:var(--text2);transition:all .15s;margin-bottom:24px;
 }
 .back-btn:active{background:var(--surface)}
+/* Standby card - simple professional tiles */
+.standby-card{margin-top:18px;background:transparent;padding:0;border-radius:12px}
+.standby-card .section-title{margin-bottom:8px}
+.standby-tile-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.standby-tile{background:#fff;border-radius:12px;padding:14px;border:1px solid rgba(15,41,66,.06);box-shadow:0 8px 20px rgba(15,41,66,.04);text-align:center}
+.standby-tile .label{font-size:12px;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+.standby-tile .value{font-size:22px;font-weight:800;color:var(--text1)}
+.standby-tile.small{padding:12px}
+.standby-tile .dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:8px;vertical-align:middle}
+.standby-tile.green .dot{background:#27AE60}
+.standby-tile.yellow .dot{background:#F39C12}
+.standby-tile.red .dot{background:#E74C3C}
+.standby-tile.blue .dot{background:#2E86C1}
+.standby-tile.gray .dot{background:#9AA6B2}
+
+/* Standby color-count chips (small squared pills) */
+.standby-chips{display:flex;gap:8px;justify-content:center;margin-top:8px;flex-wrap:wrap}
+.standby-chip{display:inline-flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;background:var(--surface);border:1px solid rgba(15,41,66,.06);font-size:12px;font-weight:700;cursor:pointer;min-width:36px;justify-content:center}
+.standby-chip .chip-square{width:12px;height:10px;border-radius:3px;display:inline-block}
+.standby-chip .chip-text{font-size:12px;color:var(--text1);font-weight:800}
+.standby-chip.selected{box-shadow:0 10px 24px rgba(11,122,71,.06);border-color:rgba(11,122,71,.12);transform:translateY(-2px)}
+.standby-chip.green{background:#E6F7EF;color:#0B7A45;border-color:rgba(11,122,71,.08)}
+.standby-chip.yellow{background:#FEF8E6;color:#8A6400;border-color:rgba(138,100,0,.08)}
+.standby-chip.red{background:#FEECEC;color:#C0392B;border-color:rgba(192,57,43,.08)}
+.standby-chip.blue{background:#EAF3FE;color:#1A5276;border-color:rgba(23,94,148,.08)}
 </style>
 </head>
 <body>
@@ -329,6 +362,13 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
             <li><strong>🔴 RED </strong>      - Hazardous Waste (B3)</li>
             <li><strong>🔵 BLUE </strong>     - Heavy Inorganic (Small Wood & Metal)</li>
           </ul>
+        </div>
+        <div class="standby-card" id="standby-card">
+          <div class="section-title">Standby Bin Overview</div>
+          <div class="section-sub">Standby counts by wastebin type</div>
+          <div class="stat-list compact" id="standby-tile-grid" aria-live="polite">
+            <!-- Compact stat tiles generated dynamically by renderStandbyStats() -->
+          </div>
         </div>
       </div>
 
@@ -516,6 +556,7 @@ const BINS = {
   "22-C": { no: 22, main: "Pos Security", owner: "Risk Management Department", specific: "Pos Security Gate 1", binOwner: "PPLI", warna: "Yellow", ukuran: "200L", b3: false },
   "23-A": { no: 23, main: "Maintenance", owner: "Global Supply Chain", specific: "Laydown Maintenance", binOwner: "PPLI", warna: "Red", ukuran: "200L", b3: true },
   "23-B": { no: 23, main: "Maintenance", owner: "Global Supply Chain", specific: "Laydown Maintenance", binOwner: "PTFI", warna: "Red", ukuran: "Aerosol", b3: true },
+  "23-C": { no: 23, main: "Maintenance", owner: "Global Supply Chain", specific: "Laydown PPLI (Storage)", binOwner: "PPLI", warna: "Green", ukuran: "200L", b3: false },
   "24-A": { no: 24, main: "DMW", owner: "Maintenance", specific: "Daily Maintenance Smelter (DMW)", binOwner: "PPLI", warna: "Green", ukuran: "200L", b3: false },
   "24-B": { no: 24, main: "DMW", owner: "Maintenance", specific: "Daily Maintenance Smelter (DMW)", binOwner: "PPLI", warna: "Green", ukuran: "200L", b3: false },
   "24-C": { no: 24, main: "DMW", owner: "Maintenance", specific: "Daily Maintenance Smelter (DMW)", binOwner: "PPLI", warna: "Yellow", ukuran: "200L", b3: false },
@@ -780,6 +821,44 @@ const BINS = {
   "109-A": { no: 109, main: "Weighbridge", owner: "Global Supply Chain", specific: "Container Weighing Gate 2", binOwner: "PPLI", warna: "Green", ukuran: "200L", b3: false },
   "110-A": { no: 110, main: "Pos Security", owner: "Risk Management Department", specific: "Pos Security Substation Jetty", binOwner: "PPLI", warna: "Green", ukuran: "200L", b3: false },
   "112-A": { no: 112, main: "Material Handling", owner: "MHSC", specific: "Final Slag Area", binOwner: "PPLI", warna: "Red", ukuran: "200L", b3: true },
+  "STANDBY-G-240-1": { no: 240, main: "Laydown PPLI (Storage)", owner: "PPLI", specific: "Waste Bin Storage", binOwner: "PPLI", warna: "Green", ukuran: "200L", b3: false },
+  "STANDBY-G-240-2": { no: 240, main: "Laydown PPLI (Storage)", owner: "PPLI", specific: "Waste Bin Storage", binOwner: "PPLI", warna: "Green", ukuran: "200L", b3: false },
+  "STANDBY-G-240-3": { no: 240, main: "Laydown PPLI (Storage)", owner: "PPLI", specific: "Waste Bin Storage", binOwner: "PPLI", warna: "Green", ukuran: "200L", b3: false },
+  "STANDBY-G-240-4": { no: 240, main: "Laydown PPLI (Storage)", owner: "PPLI", specific: "Waste Bin Storage", binOwner: "PPLI", warna: "Green", ukuran: "200L", b3: false },
+  "STANDBY-G-240-5": { no: 240, main: "Laydown PPLI (Storage)", owner: "PPLI", specific: "Waste Bin Storage", binOwner: "PPLI", warna: "Green", ukuran: "200L", b3: false },
+  "STANDBY-G-240-6": { no: 240, main: "Laydown PPLI (Storage)", owner: "PPLI", specific: "Waste Bin Storage", binOwner: "PPLI", warna: "Green", ukuran: "200L", b3: false },
+  "STANDBY-G-240-7": { no: 240, main: "Laydown PPLI (Storage)", owner: "PPLI", specific: "Waste Bin Storage", binOwner: "PPLI", warna: "Green", ukuran: "200L", b3: false },
+  "STANDBY-G-240-8": { no: 240, main: "Laydown PPLI (Storage)", owner: "PPLI", specific: "Waste Bin Storage", binOwner: "PPLI", warna: "Green", ukuran: "200L", b3: false },
+  "STANDBY-G-240-9": { no: 240, main: "Laydown PPLI (Storage)", owner: "PPLI", specific: "Waste Bin Storage", binOwner: "PPLI", warna: "Yellow", ukuran: "200L", b3: false },
+  "STANDBY-G-240-10": { no: 240, main: "Laydown PPLI (Storage)", owner: "PPLI", specific: "Waste Bin Storage", binOwner: "PPLI", warna: "Red", ukuran: "200L", b3: true },
+  "STANDBY-G-1100-1": { no: 1100, main: "Laydown PPLI (Storage)", owner: "PPLI", specific: "Waste Bin Storage", binOwner: "PPLI", warna: "Green", ukuran: "1100L", b3: false },
+  "STANDBY-G-1100-2": { no: 1100, main: "Laydown PPLI (Storage)", owner: "PPLI", specific: "Waste Bin Storage", binOwner: "PPLI", warna: "Green", ukuran: "1100L", b3: false },
+  "STANDBY-G-1100-3": { no: 1100, main: "Laydown PPLI (Storage)", owner: "PPLI", specific: "Waste Bin Storage", binOwner: "PPLI", warna: "Green", ukuran: "1100L", b3: false },
+  "STANDBY-G-1100-4": { no: 1100, main: "Laydown PPLI (Storage)", owner: "PPLI", specific: "Waste Bin Storage", binOwner: "PPLI", warna: "Green", ukuran: "1100L", b3: false },
+  "STANDBY-G-1100-5": { no: 1100, main: "Laydown PPLI (Storage)", owner: "PPLI", specific: "Waste Bin Storage", binOwner: "PPLI", warna: "Green", ukuran: "1100L", b3: false },
+  "STANDBY-G-1100-6": { no: 1100, main: "Laydown PPLI (Storage)", owner: "PPLI", specific: "Waste Bin Storage", binOwner: "PPLI", warna: "Green", ukuran: "1100L", b3: false },
+  "STANDBY-G-1100-7": { no: 1100, main: "Laydown PPLI (Storage)", owner: "PPLI", specific: "Waste Bin Storage", binOwner: "PPLI", warna: "Green", ukuran: "1100L", b3: false },
+  "STANDBY-G-1100-8": { no: 1100, main: "Laydown PPLI (Storage)", owner: "PPLI", specific: "Waste Bin Storage", binOwner: "PPLI", warna: "Green", ukuran: "1100L", b3: false },
+  "STANDBY-G-1100-9": { no: 1100, main: "Laydown PPLI (Storage)", owner: "PPLI", specific: "Waste Bin Storage", binOwner: "PPLI", warna: "Green", ukuran: "1100L", b3: false },
+  "STANDBY-G-1100-10": { no: 1100, main: "Laydown PPLI (Storage)", owner: "PPLI", specific: "Waste Bin Storage", binOwner: "PPLI", warna: "Green", ukuran: "1100L", b3: false },
+  "STANDBY-G-1100-11": { no: 1100, main: "Laydown PPLI (Storage)", owner: "PPLI", specific: "Waste Bin Storage", binOwner: "PPLI", warna: "Green", ukuran: "1100L", b3: false },
+  "STANDBY-G-1100-12": { no: 1100, main: "Laydown PPLI (Storage)", owner: "PPLI", specific: "Waste Bin Storage", binOwner: "PPLI", warna: "Green", ukuran: "1100L", b3: false },
+  "STANDBY-G-1100-13": { no: 1100, main: "Laydown PPLI (Storage)", owner: "PPLI", specific: "Waste Bin Storage", binOwner: "PPLI", warna: "Green", ukuran: "1100L", b3: false },
+  "STANDBY-G-1100-14": { no: 1100, main: "Laydown PPLI (Storage)", owner: "PPLI", specific: "Waste Bin Storage", binOwner: "PPLI", warna: "Green", ukuran: "1100L", b3: false },
+  "STANDBY-G-1100-15": { no: 1100, main: "Laydown PPLI (Storage)", owner: "PPLI", specific: "Waste Bin Storage", binOwner: "PPLI", warna: "Green", ukuran: "1100L", b3: false },
+  "STANDBY-G-1100-16": { no: 1100, main: "Laydown PPLI (Storage)", owner: "PPLI", specific: "Waste Bin Storage", binOwner: "PPLI", warna: "Yellow", ukuran: "1100L", b3: false },
+  "STANDBY-R-MB-1": { no: 240, main: "Laydown PPLI (Storage)", owner: "PPLI", specific: "Waste Bin Storage", binOwner: "PPLI", warna: "Red", ukuran: "Metal Box", b3: true },
+  "STANDBY-R-MB-2": { no: 240, main: "Laydown PPLI (Storage)", owner: "PPLI", specific: "Waste Bin Storage", binOwner: "PPLI", warna: "Red", ukuran: "Metal Box", b3: true },
+  "STANDBY-R-MB-3": { no: 240, main: "Laydown PPLI (Storage)", owner: "PPLI", specific: "Waste Bin Storage", binOwner: "PPLI", warna: "Red", ukuran: "Metal Box", b3: true },
+  "STANDBY-R-MB-4": { no: 240, main: "Laydown PPLI (Storage)", owner: "PPLI", specific: "Waste Bin Storage", binOwner: "PPLI", warna: "Red", ukuran: "Metal Box", b3: true },
+  "STANDBY-R-MB-5": { no: 240, main: "Laydown PPLI (Storage)", owner: "PPLI", specific: "Waste Bin Storage", binOwner: "PPLI", warna: "Red", ukuran: "Metal Box", b3: true },
+  "STANDBY-R-MB-6": { no: 240, main: "Laydown PPLI (Storage)", owner: "PPLI", specific: "Waste Bin Storage", binOwner: "PPLI", warna: "Red", ukuran: "Metal Box", b3: true },
+  "STANDBY-R-MB-7": { no: 240, main: "Laydown PPLI (Storage)", owner: "PPLI", specific: "Waste Bin Storage", binOwner: "PPLI", warna: "Red", ukuran: "Metal Box", b3: true },
+  "STANDBY-R-MB-8": { no: 240, main: "Laydown PPLI (Storage)", owner: "PPLI", specific: "Waste Bin Storage", binOwner: "PPLI", warna: "Red", ukuran: "Metal Box", b3: true },
+  "STANDBY-R-MB-9": { no: 240, main: "Laydown PPLI (Storage)", owner: "PPLI", specific: "Waste Bin Storage", binOwner: "PPLI", warna: "Red", ukuran: "Metal Box", b3: true },
+  "STANDBY-R-MB-10": { no: 240, main: "Laydown PPLI (Storage)", owner: "PPLI", specific: "Waste Bin Storage", binOwner: "PPLI", warna: "Red", ukuran: "Metal Box", b3: true },
+  "STANDBY-R-MB-11": { no: 240, main: "Laydown PPLI (Storage)", owner: "PPLI", specific: "Waste Bin Storage", binOwner: "PPLI", warna: "Red", ukuran: "Metal Box", b3: true },
+  "STANDBY-R-MB-12": { no: 240, main: "Laydown PPLI (Storage)", owner: "PPLI", specific: "Waste Bin Storage", binOwner: "PPLI", warna: "Red", ukuran: "Metal Box", b3: true },
 };
 
 const WARNA_CFG = {
@@ -1000,6 +1079,7 @@ window.addEventListener('DOMContentLoaded', () => {
   let mainSet = new Set(), ownerSet = new Set(), specSet = new Set();
   
   for(let k in BINS){
+    if(String(k).toUpperCase().startsWith('STANDBY-')) continue;
     total++;
     let b = BINS[k];
     let uk = b.ukuran ? b.ukuran.toUpperCase() : '';
@@ -1029,6 +1109,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
   populateRegistryFilters();
   renderRegistry();
+  if(typeof renderStandbyStats === 'function') renderStandbyStats();
 });
 
 function getUniqueOptions(){
@@ -1071,9 +1152,137 @@ function populateRegistryFilters(){
   }
 }
 
+function renderStandbyStats(){
+  const counts = {};
+  const colorCountsBySize = {};
+  for(const id in BINS){
+    if(!String(id).toUpperCase().startsWith('STANDBY-')) continue;
+    const ukRaw = (BINS[id].ukuran||'').toString().trim();
+    const uk = ukRaw.toUpperCase();
+    let key = ukRaw || 'UNKNOWN';
+    if(uk.includes('200L')) key = '200L';
+    else if(uk.includes('1100')) key = '1100L';
+    else if(uk.includes('METAL')) key = 'Metal Box';
+    else if(uk.includes('AEROSOL')) key = 'Aerosol';
+    counts[key] = (counts[key]||0) + 1;
+    colorCountsBySize[key] = colorCountsBySize[key]||{};
+    const c = (BINS[id].warna||'').toString();
+    colorCountsBySize[key][c] = (colorCountsBySize[key][c]||0) + 1;
+  }
+
+  const preferred = ['200L','1100L','Metal Box','Aerosol'];
+  const others = Object.keys(counts).filter(k=>!preferred.includes(k)).sort();
+  const order = preferred.filter(k=>counts[k]).concat(others);
+
+  const grid = document.getElementById('standby-tile-grid');
+  if(!grid) return;
+  grid.innerHTML = '';
+  if(order.length === 0){
+    grid.innerHTML = '<div class="nf"><div class="nf-title">No standby bins</div><div class="nf-sub">There are no standby entries in the database.</div></div>';
+    return;
+  }
+
+  const colorKeys = Object.keys(WARNA_CFG || {});
+  for(const k of order){
+    const item = document.createElement('div');
+    item.className = 'stat-item';
+    item.tabIndex = 0;
+    item.style.cursor = 'pointer';
+    const label = document.createElement('div'); label.className='stat-label';
+    label.textContent = (k === '200L') ? 'Total Waste Bins 200 L' : (k === '1100L') ? 'Total Waste Bins 1100 L' : k;
+    if(['200L','1100L','Metal Box'].includes(k)) label.style.fontWeight = '800';
+    const val = document.createElement('div'); val.className='stat-value'; val.textContent = counts[k];
+    item.appendChild(label);
+    item.appendChild(val);
+
+    // for 200L / 1100L show small color-count chips
+    if(k === '200L' || k === '1100L'){
+      const chips = document.createElement('div'); chips.className = 'standby-chips';
+      for(const c of colorKeys){
+        const cCount = (colorCountsBySize[k] && colorCountsBySize[k][c]) || 0;
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'standby-chip ' + c.toLowerCase();
+        const dotColor = (WARNA_CFG[c] && WARNA_CFG[c].dot) ? WARNA_CFG[c].dot : '#999';
+        chip.innerHTML = `<span class="chip-square" style="background:${dotColor}"></span><span class="chip-text">${cCount}</span>`;
+        chip.title = `${c}: ${cCount}`;
+        chip.addEventListener('click', (e)=>{ e.stopPropagation(); setRegistryStandbyFilterWithColor(k, c, chip, item); });
+        chip.addEventListener('keydown', (e)=>{ if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); setRegistryStandbyFilterWithColor(k, c, chip, item); } });
+        chips.appendChild(chip);
+      }
+      item.appendChild(chips);
+    }
+
+    // click/keyboard handler: set registry to show standby of this size
+    item.addEventListener('click', ()=> setRegistryStandbyFilter(k, item));
+    item.addEventListener('keydown', (e)=>{ if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setRegistryStandbyFilter(k, item); } });
+    grid.appendChild(item);
+  }
+}
+
+function setRegistryStandbyFilterWithColor(sizeKey, colorKey, chipElem, tileElem){
+  const wasActiveChip = chipElem && chipElem.classList && chipElem.classList.contains('selected');
+  // reset
+  registryStandbyOnly = false;
+  const grid = document.getElementById('standby-tile-grid');
+  if(grid){ grid.querySelectorAll('.stat-item').forEach(n=>n.classList.remove('selected')); grid.querySelectorAll('.standby-chip').forEach(n=>n.classList.remove('selected')); }
+
+  if(!wasActiveChip){
+    registryStandbyOnly = true;
+    // set size filter dropdown if present
+    const sizeSelect = document.getElementById('filter-size');
+    if(sizeSelect){
+      const sk = (sizeKey||'').toString().toLowerCase();
+      if(sk.includes('200')) sizeSelect.value = '200l';
+      else if(sk.includes('1100')) sizeSelect.value = '1100l';
+      else if(sk.includes('metal')) sizeSelect.value = 'metal';
+      else if(sk.includes('aerosol')) sizeSelect.value = 'aerosol';
+      else sizeSelect.value = 'all';
+    }
+    // set color filter dropdown
+    const colorSelect = document.getElementById('filter-color');
+    if(colorSelect){
+      const ck = (colorKey||'').toString().toLowerCase();
+      // find matching option value
+      for(const opt of colorSelect.options){ if(opt.text.toLowerCase() === ck || (opt.value && opt.value.toLowerCase()===ck)){ colorSelect.value = opt.value; break; } }
+    }
+    if(tileElem && tileElem.classList) tileElem.classList.add('selected');
+    if(chipElem && chipElem.classList) chipElem.classList.add('selected');
+  }
+  applyRegistryFilters();
+  const reg = document.getElementById('registry-list'); if(reg) reg.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function setRegistryStandbyFilter(sizeKey, clickedItem){
+  // toggle off if already active and same key
+  const wasActive = registryStandbyOnly && clickedItem && clickedItem.classList && clickedItem.classList.contains('selected');
+  registryStandbyOnly = false;
+  // clear selection visuals
+  const grid = document.getElementById('standby-tile-grid');
+  if(grid) grid.querySelectorAll('.stat-item').forEach(n=>n.classList.remove('selected'));
+  if(!wasActive){
+    registryStandbyOnly = true;
+    // set size filter dropdown if present
+    const sizeSelect = document.getElementById('filter-size');
+    if(sizeSelect){
+      const sk = (sizeKey||'').toString().toLowerCase();
+      if(sk.includes('200')) sizeSelect.value = '200l';
+      else if(sk.includes('1100')) sizeSelect.value = '1100l';
+      else if(sk.includes('metal')) sizeSelect.value = 'metal';
+      else if(sk.includes('aerosol')) sizeSelect.value = 'aerosol';
+      else sizeSelect.value = 'all';
+    }
+    if(clickedItem && clickedItem.classList) clickedItem.classList.add('selected');
+  }
+  applyRegistryFilters();
+  // scroll to registry
+  const reg = document.getElementById('registry-list'); if(reg) reg.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
 const REGISTRY_PAGE_SIZE = 8;
 const REGISTRY_MAX_PAGE_BUTTONS = 5;
 let registryPage = 1;
+let registryStandbyOnly = false;
 
 function getFilteredRegistryItems(){
   const colorFilter = document.getElementById('filter-color').value;
@@ -1085,6 +1294,8 @@ function getFilteredRegistryItems(){
   return Object.keys(BINS)
     .filter(id => {
       const bin = BINS[id];
+      const isStandby = String(id).toUpperCase().startsWith('STANDBY-');
+      if(registryStandbyOnly && !isStandby) return false;
       const colorMatch = colorFilter === 'all' || bin.warna.toLowerCase() === colorFilter;
       const areaMatch = areaFilter === 'all' || bin.main === areaFilter;
       const classMatch = classFilter === 'all' || (classFilter === 'b3' ? bin.b3 : !bin.b3);
@@ -1118,6 +1329,8 @@ function renderRegistry(){
   const items = Object.keys(BINS)
     .filter(id => {
       const bin = BINS[id];
+      const isStandby = String(id).toUpperCase().startsWith('STANDBY-');
+      if(registryStandbyOnly && !isStandby) return false;
       const colorMatch = colorFilter === 'all' || bin.warna.toLowerCase() === colorFilter;
       const areaMatch = areaFilter === 'all' || bin.main === areaFilter;
       const classMatch = classFilter === 'all' || (classFilter === 'b3' ? bin.b3 : !bin.b3);
