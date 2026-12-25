@@ -619,7 +619,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
 //  Data bin dibaca langsung dari sheet "Bins" setiap halaman dibuka.
 //  Mengubah data = ubah di spreadsheet, tidak perlu mengedit file ini.
 // =====================================================================
-const DATA_API_URL = 'https://script.google.com/macros/s/AKfycbw59qBLZJ1-WmoAKagEviqfFxEauawGSeO8CRZmo2CephsOWSU8gfqQGriPnGW5Fe0FPA/exec';
+const DATA_API_URL = 'https://script.google.com/macros/s/AKfycbz-d0JAaClz-guXT1vrjwA5hfry893Ml3pXnVSQH1pdtfqA7Etl9O68Zsd1pFZtn5IsxQ/exec';
 const DATA_CACHE_KEY = 'wastebin_bins_cache_v1';
 let BINS = {};
 let DATA_SOURCE = 'none';
@@ -1210,6 +1210,16 @@ async function setBinActive(id, aktif){
   initHomeStats(); refreshAuthUI();
   toast(aktif ? 'Bin reactivated' : 'Bin deactivated');
 }
+async function deleteBin(id){
+  const typed = prompt('Delete bin ' + id + ' permanently, including its inspection history?\nType the bin code to confirm:');
+  if(typed === null) return;
+  if(typed.trim().toUpperCase() !== id.toUpperCase()){ toast('Bin code does not match. Nothing was deleted.', 'err'); return; }
+  if(!await adminCall('bin.delete', {kode:id})) return;
+  delete BINS[id];
+  Object.keys(INSPECTIONS).forEach(k=>{ if(k.split('|')[0] === id) delete INSPECTIONS[k]; });
+  persistCache(); goHome(); initHomeStats(); refreshAuthUI();
+  toast('Bin deleted');
+}
 async function openInactive(){
   const r = await adminCall('bin.inactive'); if(!r) return;
   adminRows = r.bins;
@@ -1328,7 +1338,7 @@ function inspStaffRow(){
   return `<div class="insp-staff-on"><span><i></i>Edit mode · ${esc(AUTH.name)} (${esc(AUTH.role)})</span><button type="button" onclick="openStaffMenu()">Menu</button></div>`;
 }
 function binAdminBarHtml(id){
-  return isAdmin() ? `<button type="button" class="btn-edit-bin" onclick="openBinForm('edit','${esc(id)}')">✎ Edit Bin</button> <button type="button" class="btn-edit-bin" onclick="setBinActive('${esc(id)}', false)">Deactivate</button>` : '';
+  return isAdmin() ? `<button type="button" class="btn-edit-bin" onclick="openBinForm('edit','${esc(id)}')">✎ Edit Bin</button> <button type="button" class="btn-edit-bin" onclick="setBinActive('${esc(id)}', false)">Deactivate</button> <button type="button" class="btn-edit-bin" style="color:#C0392B" onclick="deleteBin('${esc(id)}')">Delete</button>` : '';
 }
 function refreshAuthUI(){
   const chip = document.getElementById('staff-chip');
