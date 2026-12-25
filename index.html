@@ -255,6 +255,107 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
 .wbadge{display:inline-flex;align-items:center;gap:5px;padding:4px 12px;border-radius:20px;font-size:13px;font-weight:600}
 .wdot{display:inline-block;width:9px;height:9px;border-radius:50%}
 
+/* ---------- Bin Inspection (monthly checklist) ---------- */
+.insp-card{background:var(--card);border-radius:18px;padding:16px 16px 14px;margin-bottom:12px;
+  box-shadow:0 1px 3px rgba(15,41,66,.06),0 0 0 1px var(--border)}
+.insp-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.insp-title{font-size:15px;font-weight:700;color:var(--text1);letter-spacing:.01em}
+.insp-sub{font-size:11px;color:var(--text3);margin-top:2px}
+.insp-year{display:flex;align-items:center;gap:2px;background:var(--surface);border-radius:20px;padding:3px}
+.insp-year span{min-width:44px;text-align:center;font-size:12px;font-weight:700;color:var(--text1)}
+.insp-year button{width:26px;height:26px;border:0;border-radius:50%;background:transparent;color:var(--text2);
+  font-size:16px;line-height:1;cursor:pointer}
+.insp-year button:active{background:var(--border)}
+.insp-year button:disabled{opacity:.3;cursor:default}
+.insp-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:600;margin-bottom:14px}
+.insp-pill.ok{background:#E7F8EF;color:#0B7A45}
+.insp-pill.due{background:#FFF5DC;color:#9A6700}
+.insp-pill.neutral{background:var(--surface);color:var(--text2)}
+.insp-pill i{width:8px;height:8px;border-radius:50%;background:currentColor;display:inline-block}
+.insp-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px 4px}
+.insp-item{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;padding:0;cursor:pointer;
+  font-family:inherit;-webkit-tap-highlight-color:transparent}
+.insp-dot{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  box-sizing:border-box;transition:transform .15s ease, box-shadow .15s ease;font-size:14px;font-weight:700}
+.insp-item:active .insp-dot{transform:scale(.92)}
+.insp-m{font-size:11px;font-weight:600;color:var(--text3)}
+.insp-item.done .insp-dot{background:linear-gradient(135deg,#12B76A 0%,#0B9E5A 100%);
+  box-shadow:0 4px 10px rgba(18,183,106,.35);animation:inspPop .35s ease both}
+.insp-item.done .insp-m{color:#0B7A45}
+.insp-item.pending .insp-dot{background:#FFFBF0;border:2px solid #F5B301;color:#C98A00;animation:inspPulse 1.8s ease-out infinite}
+.insp-item.pending .insp-m{color:#9A6700}
+.insp-item.missed .insp-dot{background:#FEF1F0;border:2px solid #F1B8B2;color:#D8574B}
+.insp-item.missed .insp-m{color:#C0574D}
+.insp-item.future .insp-dot,.insp-item.norec .insp-dot{background:#F3F5F8;border:2px dashed #D3DAE3;color:#B5C0CC}
+.insp-item.cur .insp-m{color:var(--text1);font-weight:800}
+.insp-item.sel .insp-dot{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--navy)}
+.insp-bar{height:6px;border-radius:6px;background:var(--surface);overflow:hidden;margin:16px 0 6px}
+.insp-bar>div{height:100%;border-radius:6px;background:linear-gradient(90deg,#12B76A,#0DCFB4);transition:width .4s ease}
+.insp-count{display:flex;justify-content:space-between;font-size:11px;color:var(--text2);font-weight:600}
+.insp-cap{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--surface);font-size:12px;color:var(--text2);line-height:1.45;min-height:18px}
+.insp-form-btn{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;padding:12px;border-radius:12px;
+  font-size:13px;font-weight:700;text-decoration:none;color:#fff;background:linear-gradient(135deg,#12B76A 0%,#0B9E5A 100%);
+  box-shadow:0 4px 12px rgba(18,183,106,.3);-webkit-tap-highlight-color:transparent}
+.insp-form-btn:active{transform:scale(.98)}
+.insp-legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:10px;color:var(--text3);font-weight:600}
+.insp-legend span{display:inline-flex;align-items:center;gap:5px}
+.insp-legend b{width:10px;height:10px;border-radius:50%;display:inline-block;box-sizing:border-box}
+@keyframes inspPop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+@keyframes inspPulse{0%{box-shadow:0 0 0 0 rgba(245,179,1,.45)}70%{box-shadow:0 0 0 9px rgba(245,179,1,0)}100%{box-shadow:0 0 0 0 rgba(245,179,1,0)}}
+@media (prefers-reduced-motion:reduce){.insp-item.done .insp-dot,.insp-item.pending .insp-dot{animation:none}}
+@media (max-width:340px){.insp-dot{width:34px;height:34px}.insp-grid{gap:12px 2px}}
+
+/* ---------- Staff login & editing ---------- */
+.staff-chip{display:inline-flex;align-items:center;gap:6px;margin-top:6px;padding:5px 11px;border-radius:20px;
+  border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.12);color:#fff;font-family:inherit;font-size:11px;font-weight:700;cursor:pointer}
+.staff-chip.hidden{display:none}
+.staff-chip .dot{width:7px;height:7px;border-radius:50%;background:#34D399;display:inline-block}
+.admin-bar{display:flex;justify-content:flex-end;margin:0 0 10px}
+.admin-bar:empty{display:none}
+.btn-add,.btn-edit-bin{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 16px;border:0;border-radius:12px;
+  font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;color:#fff;background:linear-gradient(135deg,#12B76A,#0B9E5A);box-shadow:0 4px 12px rgba(18,183,106,.28)}
+.btn-edit-bin{width:100%;margin-bottom:12px;background:#fff;color:var(--text1);box-shadow:0 0 0 1px var(--border);padding:12px}
+#bin-admin-bar:empty{display:none}
+.sheet-back{position:fixed;inset:0;background:rgba(10,25,45,.55);z-index:10000;display:flex;align-items:flex-end;justify-content:center}
+.sheet-back.hidden{display:none}
+.sheet{background:#fff;width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:10px 18px 22px;animation:sheetUp .22s ease;box-sizing:border-box}
+@media (min-width:600px){.sheet-back{align-items:center}.sheet{border-radius:20px}}
+@keyframes sheetUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.sheet-grab{width:40px;height:4px;border-radius:4px;background:#D5DCE5;margin:2px auto 12px}
+.sheet-title{font-size:17px;font-weight:800;color:var(--text1)}
+.sheet-sub{font-size:12px;color:var(--text3);margin:3px 0 14px;line-height:1.4}
+.sheet-note{font-size:12px;color:var(--text2);background:var(--surface);border-radius:10px;padding:9px 12px;margin-bottom:12px;line-height:1.4}
+.fld{margin-bottom:12px}
+.fld label{display:block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--text3);margin-bottom:5px}
+.fld input,.fld select{width:100%;box-sizing:border-box;padding:11px 12px;border:1.5px solid var(--border);border-radius:12px;font-family:inherit;font-size:14px;background:#fff;color:var(--text1)}
+.fld input:focus,.fld select:focus{outline:none;border-color:#12B76A;box-shadow:0 0 0 3px rgba(18,183,106,.15)}
+.fld input[readonly]{background:var(--surface);color:var(--text2)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chk{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;background:var(--surface);font-size:13px;font-weight:600;color:var(--text1);margin-bottom:12px}
+.chk input{width:18px;height:18px;accent-color:#12B76A}
+.sheet-msg{min-height:18px;font-size:12px;font-weight:600;color:#B42318;margin:4px 0}
+.sheet-actions{display:flex;gap:10px;margin-top:10px}
+.btn{flex:1;padding:13px;border:0;border-radius:12px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.btn-block{display:block;width:100%;flex:none;margin-bottom:10px}
+.btn-primary{background:linear-gradient(135deg,#12B76A,#0B9E5A);color:#fff;box-shadow:0 4px 12px rgba(18,183,106,.3)}
+.btn-ghost{background:var(--surface);color:var(--text2)}
+.btn-danger{background:#FEF1F0;color:#B42318}
+.btn:disabled{opacity:.6;cursor:default}
+.toast{position:fixed;left:50%;top:16px;transform:translate(-50%,-20px);z-index:10001;padding:10px 16px;border-radius:12px;font-size:13px;font-weight:700;
+  opacity:0;pointer-events:none;transition:all .25s ease;max-width:90vw;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.22)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast.ok{background:#0B7A45;color:#fff}
+.toast.err{background:#B42318;color:#fff}
+.insp-edit-btn{display:block;width:100%;margin-top:10px;padding:11px;border:1.5px solid #12B76A;border-radius:12px;background:#fff;color:#0B7A45;
+  font-family:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.insp-edit-btn:active{background:#E7F8EF}
+.insp-hint{margin-top:10px;font-size:11px;color:var(--text3);text-align:center}
+.insp-staff-link{display:block;width:100%;margin-top:12px;padding:9px;border:1px dashed var(--border);border-radius:12px;background:transparent;color:var(--text2);
+  font-family:inherit;font-size:12px;font-weight:600;cursor:pointer}
+.insp-staff-on{display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding:8px 12px;border-radius:12px;background:#E7F8EF;color:#0B7A45;font-size:12px;font-weight:700}
+.insp-staff-on i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#12B76A;margin-right:6px}
+.insp-staff-on button{border:0;background:transparent;color:#0B7A45;font-family:inherit;font-size:12px;font-weight:800;cursor:pointer;text-decoration:underline}
+
 .nf{background:var(--card);border-radius:20px;padding:40px 20px;text-align:center;
   box-shadow:0 1px 3px rgba(15,41,66,.07),0 0 0 1px var(--border);margin-bottom:12px}
 .nf-icon{font-size:52px;margin-bottom:14px}
@@ -306,6 +407,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
     <div class="hdr-right">
       <div class="tag">PPLI - Waste Management</div>
       <div class="sys"> Digital Waste Bin Directory</div>
+      <button id="staff-chip" class="staff-chip hidden" onclick="staffChipClick()"></button>
     </div>
   </div>
 
@@ -413,6 +515,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
             </select>
           </div>
         </div>
+        <div class="admin-bar" id="admin-bar"></div>
         <div class="registry-list" id="registry-list"></div>
         <div class="pagination-bar" id="registry-pagination"></div>
         <div class="registry-footer" id="registry-footer"></div>
@@ -420,7 +523,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
     </div>
 
  <div class="footer-note">
-      Waste Bin Indentification System - Updated December 2026<br>
+      Waste Bin Indentification System - Updated June 2026<br>
       </div>
   </div>
 </div>
@@ -462,6 +565,15 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
   </div>
 </div>
 
+<div id="sheet-back" class="sheet-back hidden" onclick="if(event.target===this)closeSheet()">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <div class="sheet-grab"></div>
+    <div class="sheet-title" id="sheet-title"></div>
+    <div class="sheet-sub" id="sheet-sub"></div>
+    <div id="sheet-body"></div>
+  </div>
+</div>
+
 <div id="scan-modal" class="scan-modal hidden" onclick="if(event.target.id==='scan-modal') closeScanner()">
   <div class="scan-panel">
     <div class="scan-header">
@@ -484,7 +596,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
 //  Data bin dibaca langsung dari sheet "Bins" setiap halaman dibuka.
 //  Mengubah data = ubah di spreadsheet, tidak perlu mengedit file ini.
 // =====================================================================
-const DATA_API_URL = 'https://script.google.com/macros/s/AKfycbziCgUYsVl0lvcgiUCj1rfJRnoMa2ddqxvV24To94iSWzzKIf9yPtyQ1o4ntepI3ZFIAw/exec';
+const DATA_API_URL = 'https://script.google.com/macros/s/AKfycbxb55PmAEHbObT8cDz8CT5jILlJdgMqC4XpnVkqpX25OADSLraIaGPFDk7JFquPRQozrQ/exec';
 const DATA_CACHE_KEY = 'wastebin_bins_cache_v1';
 let BINS = {};
 let DATA_SOURCE = 'none';
@@ -531,19 +643,24 @@ async function loadBins(){
     const sep = DATA_API_URL.includes('?') ? '&' : '?';
     const res = await fetch(DATA_API_URL + sep + '_t=' + Date.now(), {cache:'no-store'});
     if(!res.ok) throw new Error('HTTP ' + res.status);
-    BINS = apiToBins(await res.json());
+    const json = await res.json();
+    BINS = apiToBins(json);
+    INSPECTIONS = apiToInspections(json);
+    FORM_INFO = apiToForm(json);
+    STAFF_ENABLED = json.staff === true;
+    applyLists(json.lists);
     DATA_SOURCE = 'sheet';
-    try{ localStorage.setItem(DATA_CACHE_KEY, JSON.stringify({t:Date.now(), bins:BINS})); }catch(e){}
+    try{ localStorage.setItem(DATA_CACHE_KEY, JSON.stringify({t:Date.now(), bins:BINS, insp:INSPECTIONS, form:FORM_INFO, staff:STAFF_ENABLED})); }catch(e){}
     showDataStatus('');
   }catch(err){
     console.error('Gagal memuat data:', err);
     let cached = null;
     try{ cached = JSON.parse(localStorage.getItem(DATA_CACHE_KEY) || 'null'); }catch(e){}
     if(cached && cached.bins){
-      BINS = cached.bins; DATA_SOURCE = 'cache';
+      BINS = cached.bins; INSPECTIONS = cached.insp || {}; FORM_INFO = cached.form || null; STAFF_ENABLED = cached.staff === true; DATA_SOURCE = 'cache';
       showDataStatus('Offline – memakai data tersimpan terakhir (' + new Date(cached.t).toLocaleString('id-ID') + ')', 'warn');
     } else {
-      BINS = {}; DATA_SOURCE = 'none';
+      BINS = {}; INSPECTIONS = {}; FORM_INFO = null; STAFF_ENABLED = false; DATA_SOURCE = 'none';
       showDataStatus('Data belum bisa dimuat. Periksa koneksi lalu refresh halaman.', 'error');
     }
   }
@@ -596,6 +713,509 @@ function extractBinId(value){
   }
 
   return code.toUpperCase();
+}
+
+// =====================================================================
+//  BIN INSPECTION – checklist bulanan (data dari sheet "Inspeksi")
+// =====================================================================
+let FORM_INFO = null;            // {url, entryKode} dari API bila Google Form sudah dibuat
+let INSPECTIONS = {};          // key: "KODE|TAHUN" -> array 12 nilai (1 / 0 / teks tanggal-inspector)
+let inspState = {id:'', year:0, vals:[], hasRec:false};
+const INSP_M = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const INSP_MF = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const INSP_CHECK = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12.5 10 17.5 19 7"/></svg>';
+
+function apiToInspections(json){
+  const out = {};
+  const list = (json && Array.isArray(json.inspeksi)) ? json.inspeksi : [];
+  list.forEach(it=>{
+    const id = String(it.kode || '').trim().toUpperCase();
+    const y = Number(it.tahun);
+    if(!id || !y || !Array.isArray(it.bulan)) return;
+    out[id + '|' + y] = it.bulan.slice(0,12);
+  });
+  return out;
+}
+function apiToForm(json){
+  const f = json && json.form;
+  return (f && f.url && f.entryKode) ? {url:String(f.url), entryKode:String(f.entryKode)} : null;
+}
+function inspFormLink(id){
+  if(!FORM_INFO) return '';
+  const sep = FORM_INFO.url.includes('?') ? '&' : '?';
+  return FORM_INFO.url + sep + 'usp=pp_url&' + encodeURIComponent(FORM_INFO.entryKode) + '=' + encodeURIComponent(id);
+}
+function inspIsDone(v){
+  if(v === true || v === 1) return true;
+  if(typeof v === 'number') return v > 0;
+  if(typeof v === 'string'){ const s = v.trim().toLowerCase(); return s !== '' && !['0','false','no','-'].includes(s); }
+  return false;
+}
+function inspYears(id){
+  const ys = new Set([new Date().getFullYear()]);
+  Object.keys(INSPECTIONS).forEach(k=>{ const p = k.split('|'); if(p[0] === id) ys.add(Number(p[1])); });
+  return Array.from(ys).sort((a,b)=>a-b);
+}
+function inspStatus(i, year, vals, hasRec){
+  const now = new Date(), cy = now.getFullYear(), cm = now.getMonth();
+  if(!hasRec) return 'norec';
+  if(inspIsDone(vals[i])) return 'done';
+  if(year < cy || (year === cy && i < cm)) return 'missed';
+  if(year === cy && i === cm) return 'pending';
+  return 'future';
+}
+function inspCaption(i){
+  const {year, vals, hasRec} = inspState;
+  const st = inspStatus(i, year, vals, hasRec);
+  const head = INSP_MF[i] + ' ' + year + ' — ';
+  if(st === 'done'){
+    const v = vals[i];
+    let extra = '';
+    if(typeof v === 'string' && v.trim() && !/^(true|1)$/i.test(v.trim())){
+      const m = v.trim().match(/^(\d{4})-(\d{2})-(\d{2})(?:\s*·\s*(.*))?$/);
+      if(m){
+        extra = ' on ' + Number(m[3]) + ' ' + INSP_M[Number(m[2]) - 1] + ' ' + m[1] + (m[4] ? ' · ' + m[4] : '');
+      } else extra = ' · ' + v.trim();
+    }
+    return head + 'Inspected' + extra;
+  }
+  return head + ({pending:'Not inspected yet (due this month)', missed:'Not inspected', future:'Upcoming', norec:'No inspection record'}[st]);
+}
+function inspPick(i){
+  const box = document.getElementById('insp-box');
+  if(!box) return;
+  box.querySelectorAll('.insp-item').forEach((el,idx)=>el.classList.toggle('sel', idx === i));
+  const cap = document.getElementById('insp-cap');
+  if(cap) cap.textContent = inspCaption(i);
+  inspShowActions(i);
+}
+function inspYear(delta){
+  const ys = inspYears(inspState.id);
+  const idx = ys.indexOf(inspState.year) + delta;
+  if(idx < 0 || idx >= ys.length) return;
+  const box = document.getElementById('insp-box');
+  if(box) box.innerHTML = renderInspection(inspState.id, ys[idx]);
+}
+function renderInspection(id, year){
+  const now = new Date(), cy = now.getFullYear(), cm = now.getMonth();
+  year = year || cy;
+  const rec = INSPECTIONS[id + '|' + year];
+  const hasRec = Array.isArray(rec);
+  const vals = hasRec ? rec : Array(12).fill(0);
+  inspState = {id, year, vals, hasRec};
+  const ys = inspYears(id), yi = ys.indexOf(year);
+
+  let doneCount = 0;
+  const items = INSP_M.map((m,i)=>{
+    const st = inspStatus(i, year, vals, hasRec);
+    if(st === 'done') doneCount++;
+    const inner = st === 'done' ? INSP_CHECK : (st === 'missed' ? '–' : (st === 'pending' ? '!' : ''));
+    const label = INSP_MF[i] + ' ' + year + ': ' + ({done:'inspected', pending:'not inspected yet', missed:'not inspected', future:'upcoming', norec:'no record'}[st]);
+    const cur = (year === cy && i === cm) ? ' cur' : '';
+    return `<button type="button" class="insp-item ${st}${cur}" onclick="inspPick(${i})" aria-label="${label}">
+      <span class="insp-dot">${inner}</span><span class="insp-m">${m}</span></button>`;
+  }).join('');
+
+  let pill;
+  if(!hasRec) pill = `<div class="insp-pill neutral"><i></i>No inspection record for ${year}</div>`;
+  else if(year === cy) pill = inspIsDone(vals[cm])
+    ? `<div class="insp-pill ok"><i></i>Inspected this month</div>`
+    : `<div class="insp-pill due"><i></i>Not inspected yet this month</div>`;
+  else pill = `<div class="insp-pill neutral"><i></i>${doneCount} of 12 months inspected</div>`;
+
+  const pct = Math.round(doneCount / 12 * 100);
+  const initialCap = (year === cy) ? '' : 'Tap a month to see details';
+  setTimeout(()=>{ if(year === cy) inspPick(cm); }, 0);
+
+  return `<div class="insp-card">
+    <div class="insp-head">
+      <div><div class="insp-title">Bin Inspection</div><div class="insp-sub">Monthly checklist</div></div>
+      <div class="insp-year">
+        <button type="button" onclick="inspYear(-1)" ${yi <= 0 ? 'disabled' : ''} aria-label="Previous year">‹</button>
+        <span>${year}</span>
+        <button type="button" onclick="inspYear(1)" ${yi >= ys.length - 1 ? 'disabled' : ''} aria-label="Next year">›</button>
+      </div>
+    </div>
+    ${pill}
+    <div class="insp-grid">${items}</div>
+    <div class="insp-bar"><div style="width:${pct}%"></div></div>
+    <div class="insp-count"><span>${doneCount} / 12 months inspected</span><span>${pct}%</span></div>
+    <div class="insp-cap" id="insp-cap">${initialCap}</div>
+    <div id="insp-actions"></div>
+    ${FORM_INFO ? `<a class="insp-form-btn" href="${inspFormLink(id)}" target="_blank" rel="noopener">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      Submit Inspection</a>` : ''}
+    <div class="insp-legend">
+      <span><b style="background:#12B76A"></b>Inspected</span>
+      <span><b style="border:2px solid #F5B301;background:#FFFBF0"></b>Due</span>
+      <span><b style="border:2px solid #F1B8B2;background:#FEF1F0"></b>Missed</span>
+      <span><b style="border:2px dashed #D3DAE3;background:#F3F5F8"></b>Upcoming</span>
+    </div>
+    ${inspStaffRow()}
+  </div>`;
+}
+
+// =====================================================================
+//  STAFF LOGIN & EDITING (admin / inspector)
+//  Data diubah lewat Apps Script (doPost). Login memakai username + PIN.
+// =====================================================================
+const AUTH_KEY = 'wastebin_auth_v1';
+let AUTH = null;               // {token, username, name, role, exp}
+let STAFF_ENABLED = false;     // true bila sheet "Users" sudah disiapkan di spreadsheet
+const KONDISI_LIST = ['Baik','Perlu Perbaikan','Rusak','Perlu Pembersihan','Label Rusak','Sticker Rusak'];
+const WARNA_LIST = ['Green','Yellow','Red','Blue'];
+
+function esc(s){
+  return String(s === undefined || s === null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+function authLoad(){
+  try{
+    const a = JSON.parse(localStorage.getItem(AUTH_KEY) || 'null');
+    if(a && a.token && a.exp > Date.now()) AUTH = a; else { AUTH = null; localStorage.removeItem(AUTH_KEY); }
+  }catch(e){ AUTH = null; }
+}
+function authSave(){
+  try{ if(AUTH) localStorage.setItem(AUTH_KEY, JSON.stringify(AUTH)); else localStorage.removeItem(AUTH_KEY); }catch(e){}
+}
+function isStaff(){ return !!AUTH; }
+function isAdmin(){ return !!AUTH && AUTH.role === 'admin'; }
+function persistCache(){
+  try{ localStorage.setItem(DATA_CACHE_KEY, JSON.stringify({t:Date.now(), bins:BINS, insp:INSPECTIONS, form:FORM_INFO, staff:STAFF_ENABLED})); }catch(e){}
+}
+
+let toastTimer = null;
+function toast(msg, kind){
+  let el = document.getElementById('toast');
+  if(!el){ el = document.createElement('div'); el.id = 'toast'; document.body.appendChild(el); }
+  el.textContent = msg;
+  el.className = 'toast show ' + (kind || 'ok');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>{ el.className = 'toast'; }, 2800);
+}
+
+async function staffApi(action, payload){
+  let res;
+  try{
+    res = await fetch(DATA_API_URL, {
+      method:'POST',
+      headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body: JSON.stringify(Object.assign({action, token: AUTH ? AUTH.token : ''}, payload || {}))
+    });
+  }catch(e){ throw new Error('No connection. Check your internet and try again.'); }
+  let json;
+  try{ json = await res.json(); }catch(e){ throw new Error('Unexpected response from the server.'); }
+  if(!json.ok){
+    const err = new Error(json.error || 'Request failed');
+    err.code = json.code;
+    if(json.code === 'unauthorized'){
+      AUTH = null; authSave(); refreshAuthUI();
+      openLogin('Your session has expired. Please log in again.');
+      err.silent = true;
+    }
+    throw err;
+  }
+  return json;
+}
+
+// ---------- bottom sheet ----------
+function openSheet(title, sub, bodyHtml){
+  document.getElementById('sheet-title').textContent = title;
+  const subEl = document.getElementById('sheet-sub');
+  subEl.textContent = sub || ''; subEl.style.display = sub ? 'block' : 'none';
+  document.getElementById('sheet-body').innerHTML = bodyHtml;
+  document.getElementById('sheet-back').classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+  const first = document.querySelector('#sheet-body input:not([readonly]):not([type=checkbox]), #sheet-body select');
+  if(first) setTimeout(()=>first.focus(), 60);
+}
+function closeSheet(){
+  document.getElementById('sheet-back').classList.add('hidden');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e=>{ if(e.key === 'Escape') closeSheet(); });
+function sheetMsg(msg){ const el = document.getElementById('sheet-msg'); if(el) el.textContent = msg || ''; }
+function sheetBusy(btnId, busy, busyLabel){
+  const b = document.getElementById(btnId);
+  if(!b) return;
+  b.disabled = busy;
+  if(busy){ b.dataset.label = b.dataset.label || b.textContent; b.textContent = busyLabel; }
+  else if(b.dataset.label){ b.textContent = b.dataset.label; }
+}
+
+// ---------- login / logout ----------
+function openLogin(note){
+  openSheet('Staff Login', 'Sign in to update bin and inspection data.', `
+    ${note ? `<div class="sheet-note">${esc(note)}</div>` : ''}
+    <div class="fld"><label for="lg-user">Username</label><input id="lg-user" autocomplete="username" autocapitalize="none" spellcheck="false"></div>
+    <div class="fld"><label for="lg-pin">PIN / Password</label><input id="lg-pin" type="password" autocomplete="current-password"></div>
+    <div class="sheet-msg" id="sheet-msg"></div>
+    <div class="sheet-actions">
+      <button type="button" class="btn btn-ghost" onclick="closeSheet()">Cancel</button>
+      <button type="button" class="btn btn-primary" id="lg-btn" onclick="doLogin()">Log in</button>
+    </div>`);
+  ['lg-user','lg-pin'].forEach(id=>document.getElementById(id).addEventListener('keydown', e=>{ if(e.key === 'Enter') doLogin(); }));
+}
+async function doLogin(){
+  const u = document.getElementById('lg-user').value.trim();
+  const p = document.getElementById('lg-pin').value;
+  if(!u || !p){ sheetMsg('Enter your username and PIN.'); return; }
+  sheetMsg(''); sheetBusy('lg-btn', true, 'Signing in…');
+  try{
+    const r = await staffApi('login', {username:u, pin:p});
+    AUTH = {token:r.token, username:r.user.username, name:r.user.name, role:r.user.role, exp: Date.now() + r.expiresIn*1000 - 60000};
+    authSave(); closeSheet(); refreshAuthUI();
+    toast('Welcome, ' + AUTH.name);
+  }catch(e){ sheetBusy('lg-btn', false); if(!e.silent) sheetMsg(e.message); }
+}
+function staffChipClick(){ if(AUTH) openStaffMenu(); else openLogin(); }
+function openStaffMenu(){
+  if(!AUTH){ openLogin(); return; }
+  openSheet(AUTH.name, (isAdmin() ? 'Admin' : 'Inspector') + ' · @' + AUTH.username, `
+    ${isAdmin() ? `<button type="button" class="btn btn-primary btn-block" onclick="closeSheet();openBinForm('add')">＋ Add new bin</button>
+    <button type="button" class="btn btn-ghost btn-block" onclick="openInactive()">Inactive bins</button>
+    <button type="button" class="btn btn-ghost btn-block" onclick="openLists()">Manage lists</button>
+    <button type="button" class="btn btn-ghost btn-block" onclick="openUsers()">Manage users</button>` : ''}
+    <button type="button" class="btn btn-ghost btn-block" onclick="doLogout()">Log out</button>
+    <div class="sheet-note">${isAdmin() ? 'Admins can add and edit bins and update inspections.' : 'Inspectors can update monthly inspections.'} The session ends automatically after 6 hours.</div>`);
+}
+async function doLogout(){
+  const tk = AUTH && AUTH.token;
+  AUTH = null; authSave(); closeSheet(); refreshAuthUI(); toast('Logged out');
+  if(tk){ try{ await fetch(DATA_API_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({action:'logout', token:tk})}); }catch(e){} }
+}
+
+// ---------- bin add / edit (admin) ----------
+function binOptionLists(){
+  const s = {main:new Set(), owner:new Set(), specific:new Set(), binOwner:new Set(['PPLI','PTFI']), ukuran:new Set(LISTS.ukuran.length ? LISTS.ukuran : ['200L','1100L','Metal Box','Aerosol']), no:new Set()};
+  Object.keys(BINS).forEach(k=>{
+    const b = BINS[k];
+    ['main','owner','specific','binOwner','ukuran'].forEach(f=>{ if(b[f]) s[f].add(b[f]); });
+    if(b.no !== '' && !String(k).toUpperCase().startsWith('STANDBY-')) s.no.add(Number(b.no));
+  });
+  const arr = x => Array.from(x).sort((a,b)=>String(a).localeCompare(String(b), undefined, {numeric:true, sensitivity:'base'}));
+  return {main:arr(s.main), owner:arr(s.owner), specific:arr(s.specific), binOwner:arr(s.binOwner), ukuran:arr(s.ukuran), no:arr(s.no)};
+}
+function openBinForm(mode, id){
+  if(!isAdmin()){ openLogin('Admin login is required to edit bins.'); return; }
+  const edit = mode === 'edit';
+  const b = edit ? BINS[id] : {no:'', main:'', owner:'', specific:'', binOwner:'PPLI', warna:'Green', ukuran:'200L', b3:false};
+  if(!b){ toast('Bin not found', 'err'); return; }
+  const o = binOptionLists();
+  const dl = (name, arr) => `<datalist id="${name}">${arr.map(v=>`<option value="${esc(v)}"></option>`).join('')}</datalist>`;
+  openSheet(edit ? 'Edit Bin' : 'Add New Bin',
+    edit ? 'The bin code cannot be changed because its QR code is already printed.' : 'Suggestions come from existing data. Type a new value if needed.', `
+    <div class="fld"><label for="bf-kode">Bin code</label><input id="bf-kode" value="${esc(edit ? id : '')}" ${edit ? 'readonly' : 'placeholder="e.g. 12-A"'} autocapitalize="characters" spellcheck="false"></div>
+    <div class="row2">
+      <div class="fld"><label for="bf-no">Location No.</label><input id="bf-no" type="number" inputmode="numeric" min="0" list="dl-no" value="${esc(b.no)}"></div>
+      <div class="fld"><label for="bf-warna">Color</label><select id="bf-warna">${WARNA_LIST.map(w=>`<option ${w===b.warna?'selected':''}>${w}</option>`).join('')}</select></div>
+    </div>
+    <div class="fld"><label for="bf-main">Main area</label><input id="bf-main" list="dl-main" value="${esc(b.main)}"></div>
+    <div class="fld"><label for="bf-owner">Area owner</label><input id="bf-owner" list="dl-owner" value="${esc(b.owner)}"></div>
+    <div class="fld"><label for="bf-specific">Specific area</label><input id="bf-specific" list="dl-specific" value="${esc(b.specific)}"></div>
+    <div class="row2">
+      <div class="fld"><label for="bf-binowner">Waste bin owner</label><input id="bf-binowner" list="dl-binowner" value="${esc(b.binOwner)}"></div>
+      <div class="fld"><label for="bf-ukuran">Type / size</label><input id="bf-ukuran" list="dl-ukuran" value="${esc(b.ukuran)}"></div>
+    </div>
+    <label class="chk"><input type="checkbox" id="bf-b3" ${b.b3 ? 'checked' : ''}> Hazardous waste (B3)</label>
+    ${dl('dl-no', o.no)}${dl('dl-main', o.main)}${dl('dl-owner', o.owner)}${dl('dl-specific', o.specific)}${dl('dl-binowner', o.binOwner)}${dl('dl-ukuran', o.ukuran)}
+    <div class="sheet-msg" id="sheet-msg"></div>
+    <div class="sheet-actions">
+      <button type="button" class="btn btn-ghost" onclick="closeSheet()">Cancel</button>
+      <button type="button" class="btn btn-primary" id="bf-btn" onclick="saveBin('${edit ? 'edit' : 'add'}')">${edit ? 'Save changes' : 'Add bin'}</button>
+    </div>`);
+  document.getElementById('bf-warna').addEventListener('change', ()=>{ document.getElementById('bf-b3').checked = document.getElementById('bf-warna').value === 'Red'; });
+  if(!edit) document.getElementById('bf-no').addEventListener('change', binNoChanged);
+}
+function binNoChanged(){
+  const n = Number(document.getElementById('bf-no').value);
+  if(document.getElementById('bf-no').value === '' || !isFinite(n)) return;
+  const match = Object.keys(BINS).find(k=>!k.toUpperCase().startsWith('STANDBY-') && Number(BINS[k].no) === n);
+  if(match){
+    const m = BINS[match];
+    [['bf-main','main'],['bf-owner','owner'],['bf-specific','specific']].forEach(([el,f])=>{
+      const inp = document.getElementById(el); if(!inp.value) inp.value = m[f];
+    });
+  }
+  const kodeEl = document.getElementById('bf-kode');
+  if(!kodeEl.value){
+    const prefix = n + '-';
+    const used = new Set(Object.keys(BINS).filter(k=>k.toUpperCase().startsWith(prefix)).map(k=>k.slice(prefix.length).toUpperCase()));
+    for(let c = 65; c <= 90; c++){ const L = String.fromCharCode(c); if(!used.has(L)){ kodeEl.value = prefix + L; break; } }
+  }
+}
+async function saveBin(mode){
+  const v = id => document.getElementById(id).value.trim();
+  const bin = {kode:v('bf-kode').toUpperCase(), no:v('bf-no'), main:v('bf-main'), owner:v('bf-owner'), specific:v('bf-specific'),
+               binOwner:v('bf-binowner'), warna:v('bf-warna'), ukuran:v('bf-ukuran'), b3:document.getElementById('bf-b3').checked};
+  const labels = {kode:'Bin code', no:'Location No.', main:'Main area', owner:'Area owner', specific:'Specific area', binOwner:'Waste bin owner', ukuran:'Type / size'};
+  for(const f of Object.keys(labels)){ if(bin[f] === ''){ sheetMsg(labels[f] + ' is required.'); return; } }
+  sheetMsg(''); sheetBusy('bf-btn', true, 'Saving…');
+  try{
+    const r = await staffApi('bin.save', {mode, bin});
+    const nb = r.bin;
+    BINS[nb.kode] = {no:nb.no, main:nb.main, owner:nb.owner, specific:nb.specific, binOwner:nb.binOwner, warna:nb.warna, ukuran:nb.ukuran, b3:nb.b3};
+    if(mode === 'add'){
+      const key = nb.kode + '|' + new Date().getFullYear();
+      if(!INSPECTIONS[key]) INSPECTIONS[key] = Array(12).fill(0);
+    }
+    persistCache(); closeSheet(); initHomeStats(); showDetail(nb.kode);
+    toast(mode === 'add' ? 'Bin added' : 'Bin updated');
+  }catch(e){ sheetBusy('bf-btn', false); if(!e.silent) sheetMsg(e.message); }
+}
+
+// ---------- admin tools ----------
+let LISTS = {ukuran:[], warna:[], kondisi:[]};
+let adminRows = [];
+function applyLists(l){
+  if(!l) return;
+  LISTS = l;
+  if(l.warna && l.warna.length) WARNA_LIST.splice(0, WARNA_LIST.length, ...l.warna);
+  if(l.kondisi && l.kondisi.length) KONDISI_LIST.splice(0, KONDISI_LIST.length, ...l.kondisi);
+}
+async function adminCall(action, payload){
+  try{ return await staffApi(action, payload); }
+  catch(e){ if(!e.silent) toast(e.message, 'err'); return null; }
+}
+async function setBinActive(id, aktif){
+  if(!aktif && !confirm('Deactivate bin ' + id + '? It will be hidden, but its history is kept.')) return;
+  if(!await adminCall('bin.active', {kode:id, aktif})) return;
+  closeSheet();
+  if(aktif) await loadBins(); else { delete BINS[id]; persistCache(); goHome(); }
+  initHomeStats(); refreshAuthUI();
+  toast(aktif ? 'Bin reactivated' : 'Bin deactivated');
+}
+async function openInactive(){
+  const r = await adminCall('bin.inactive'); if(!r) return;
+  adminRows = r.bins;
+  openSheet('Inactive bins', r.bins.length ? 'Tap a bin to reactivate it.' : 'No inactive bins.',
+    r.bins.map((b,i)=>`<button type="button" class="btn btn-ghost btn-block" onclick="setBinActive(adminRows[${i}].kode, true)">${esc(b.kode)} · ${esc(b.specific)}</button>`).join(''));
+}
+function openLists(name){
+  name = name || 'ukuran';
+  adminRows = (LISTS[name] || []).slice();
+  const titles = {ukuran:'Type / size', warna:'Color', kondisi:'Condition'};
+  openSheet('Manage lists', '', `
+    <div class="fld"><label for="ls-name">List</label><select id="ls-name" onchange="openLists(this.value)">${Object.keys(titles).map(k=>`<option value="${k}" ${k===name?'selected':''}>${titles[k]}</option>`).join('')}</select></div>
+    ${adminRows.map((v,i)=>`<div style="display:flex;justify-content:space-between;align-items:center;margin:6px 0"><span>${esc(v)}</span><button type="button" class="btn btn-danger" onclick="saveList('${name}', adminRows[${i}], true)">Remove</button></div>`).join('')}
+    <div class="fld"><label for="ls-new">New value</label><input id="ls-new" maxlength="40"></div>
+    <button type="button" class="btn btn-primary btn-block" onclick="saveList('${name}', document.getElementById('ls-new').value.trim(), false)">Add value</button>`);
+}
+async function saveList(list, value, remove){
+  if(!value || (remove && !confirm('Remove "' + value + '"?'))) return;
+  const r = await adminCall('list.save', {list, value, remove}); if(!r) return;
+  applyLists(r.lists); openLists(list); toast(remove ? 'Value removed' : 'Value added');
+}
+async function openUsers(){
+  const r = await adminCall('user.list'); if(!r) return;
+  adminRows = r.users;
+  openSheet('Manage users', 'Tap a user to edit.',
+    `<button type="button" class="btn btn-primary btn-block" onclick="openUserForm(-1)">Add user</button>` +
+    r.users.map((u,i)=>`<button type="button" class="btn btn-ghost btn-block" onclick="openUserForm(${i})">${esc(u.name)} · ${esc(u.role)}${u.aktif?'':' · inactive'}</button>`).join(''));
+}
+function openUserForm(i){
+  const isNew = i < 0, u = isNew ? {username:'', name:'', role:'inspector', aktif:true} : adminRows[i];
+  openSheet(isNew ? 'Add user' : 'Edit user', '', `
+    <div class="fld"><label for="us-user">Username</label><input id="us-user" value="${esc(u.username)}" ${isNew?'':'readonly'} autocapitalize="none"></div>
+    <div class="fld"><label for="us-name">Name</label><input id="us-name" value="${esc(u.name)}"></div>
+    <div class="fld"><label for="us-role">Role</label><select id="us-role">${['inspector','admin'].map(x=>`<option ${x===u.role?'selected':''}>${x}</option>`).join('')}</select></div>
+    <div class="fld"><label for="us-pin">${isNew?'PIN (min. 6)':'New PIN (leave blank to keep)'}</label><input id="us-pin" type="password" autocomplete="new-password"></div>
+    <label class="chk"><input type="checkbox" id="us-aktif" ${u.aktif?'checked':''}> Active</label>
+    <div class="sheet-msg" id="sheet-msg"></div>
+    <div class="sheet-actions"><button type="button" class="btn btn-ghost" onclick="openUsers()">Back</button>
+    <button type="button" class="btn btn-primary" id="us-btn" onclick="saveUser(${isNew})">Save user</button></div>`);
+}
+async function saveUser(isNew){
+  const v = id => document.getElementById(id).value.trim();
+  const user = {isNew, username:v('us-user'), name:v('us-name'), role:v('us-role'), pin:v('us-pin'), aktif:document.getElementById('us-aktif').checked};
+  sheetMsg(''); sheetBusy('us-btn', true, 'Saving…');
+  try{ await staffApi('user.save', {user}); toast('User saved'); openUsers(); }
+  catch(e){ sheetBusy('us-btn', false); if(!e.silent) sheetMsg(e.message); }
+}
+
+// ---------- inspection update (admin + inspector) ----------
+function inspIso(y, m, d){ return y + '-' + String(m + 1).padStart(2,'0') + '-' + String(d).padStart(2,'0'); }
+function openInspForm(id, year, idx){
+  if(!isStaff()){ openLogin('Please log in to update inspections.'); return; }
+  const now = new Date(), cy = now.getFullYear(), cm = now.getMonth();
+  if(year > cy || (year === cy && idx > cm)){ toast('Upcoming months cannot be updated yet', 'err'); return; }
+  const isCur = (year === cy && idx === cm);
+  const min = inspIso(year, idx, 1);
+  const max = isCur ? inspIso(cy, cm, now.getDate()) : inspIso(year, idx, new Date(year, idx + 1, 0).getDate());
+  const cur = (INSPECTIONS[id + '|' + year] || [])[idx];
+  const done = inspIsDone(cur);
+  let date = isCur ? max : min, kondisi = 'Baik', catatan = '';
+  if(done && typeof cur === 'string'){
+    const m = cur.match(/^(\d{4}-\d{2}-\d{2})(?:\s*·\s*([^·]*))?(?:\s*·\s*([^·]*))?(?:\s*·\s*(.*))?$/);
+    if(m){ if(m[1] >= min && m[1] <= max) date = m[1]; if(KONDISI_LIST.includes((m[3]||'').trim())) kondisi = m[3].trim(); catatan = (m[4]||'').trim(); }
+  }
+  openSheet(INSP_MF[idx] + ' ' + year, 'Bin ' + id + (done ? ' · currently marked as inspected' : ''), `
+    <div class="fld"><label for="if-date">Inspection date</label><input id="if-date" type="date" min="${min}" max="${max}" value="${date}"></div>
+    <div class="fld"><label for="if-kondisi">Bin condition</label><select id="if-kondisi">${KONDISI_LIST.map(k=>`<option ${k===kondisi?'selected':''}>${esc(k)}</option>`).join('')}</select></div>
+    <div class="fld"><label for="if-note">Note (optional)</label><input id="if-note" maxlength="100" value="${esc(catatan)}" placeholder="e.g. lid broken"></div>
+    <div class="sheet-note">Inspector: <b>${esc(AUTH.name)}</b></div>
+    <div class="sheet-msg" id="sheet-msg"></div>
+    <div class="sheet-actions">
+      ${done && isAdmin() ? `<button type="button" class="btn btn-danger" id="if-clear" onclick="clearInsp('${esc(id)}',${year},${idx})">Clear</button>` : `<button type="button" class="btn btn-ghost" onclick="closeSheet()">Cancel</button>`}
+      <button type="button" class="btn btn-primary" id="if-btn" onclick="saveInsp('${esc(id)}',${year},${idx})">Save inspection</button>
+    </div>`);
+}
+function setInspLocal(id, year, idx, value){
+  const key = id + '|' + year;
+  const arr = INSPECTIONS[key] || Array(12).fill(0);
+  arr[idx] = value; INSPECTIONS[key] = arr;
+  persistCache();
+  const box = document.getElementById('insp-box');
+  if(box){ box.innerHTML = renderInspection(id, year); setTimeout(()=>inspPick(idx), 0); }
+}
+async function saveInsp(id, year, idx){
+  const tanggal = document.getElementById('if-date').value;
+  const kondisi = document.getElementById('if-kondisi').value;
+  const catatan = document.getElementById('if-note').value.trim();
+  if(!tanggal){ sheetMsg('Choose the inspection date.'); return; }
+  sheetMsg(''); sheetBusy('if-btn', true, 'Saving…');
+  try{
+    const r = await staffApi('insp.set', {kode:id, tahun:year, bulan:idx + 1, tanggal, kondisi, catatan});
+    closeSheet(); setInspLocal(id, year, idx, r.value); toast('Inspection saved');
+  }catch(e){ sheetBusy('if-btn', false); if(!e.silent) sheetMsg(e.message); }
+}
+async function clearInsp(id, year, idx){
+  if(!confirm('Clear the inspection record for ' + INSP_MF[idx] + ' ' + year + '?')) return;
+  sheetMsg(''); sheetBusy('if-clear', true, 'Clearing…');
+  try{
+    await staffApi('insp.clear', {kode:id, tahun:year, bulan:idx + 1});
+    closeSheet(); setInspLocal(id, year, idx, 0); toast('Inspection cleared');
+  }catch(e){ sheetBusy('if-clear', false); if(!e.silent) sheetMsg(e.message); }
+}
+function inspShowActions(i){
+  const host = document.getElementById('insp-actions');
+  if(!host) return;
+  if(!isStaff()){ host.innerHTML = ''; return; }
+  const now = new Date(), cy = now.getFullYear(), cm = now.getMonth();
+  const {id, year, vals} = inspState;
+  if(year > cy || (year === cy && i > cm)){ host.innerHTML = '<div class="insp-hint">Upcoming months cannot be updated yet.</div>'; return; }
+  const done = inspIsDone(vals[i]);
+  host.innerHTML = `<button type="button" class="insp-edit-btn" onclick="openInspForm('${esc(id)}',${year},${i})">✎ ${done ? 'Edit' : 'Update'} ${INSP_M[i]} ${year}</button>`;
+}
+function inspStaffRow(){
+  if(!STAFF_ENABLED) return '';
+  if(!isStaff()) return `<button type="button" class="insp-staff-link" onclick="openLogin()">🔒 Staff login to update inspections</button>`;
+  return `<div class="insp-staff-on"><span><i></i>Edit mode · ${esc(AUTH.name)} (${esc(AUTH.role)})</span><button type="button" onclick="openStaffMenu()">Menu</button></div>`;
+}
+function binAdminBarHtml(id){
+  return isAdmin() ? `<button type="button" class="btn-edit-bin" onclick="openBinForm('edit','${esc(id)}')">✎ Edit Bin</button> <button type="button" class="btn-edit-bin" onclick="setBinActive('${esc(id)}', false)">Deactivate</button>` : '';
+}
+function refreshAuthUI(){
+  const chip = document.getElementById('staff-chip');
+  if(chip){
+    chip.classList.toggle('hidden', !STAFF_ENABLED);
+    chip.innerHTML = AUTH ? `<span class="dot"></span>${esc(AUTH.name)} · ${isAdmin() ? 'Admin' : 'Inspector'}` : '🔒 Staff Login';
+  }
+  const ab = document.getElementById('admin-bar');
+  if(ab) ab.innerHTML = isAdmin() ? `<button type="button" class="btn-add" onclick="openBinForm('add')">＋ Add Bin</button>` : '';
+  const bb = document.getElementById('bin-admin-bar');
+  if(bb && inspState.id) bb.innerHTML = binAdminBarHtml(inspState.id);
+  const box = document.getElementById('insp-box');
+  if(box && inspState.id) box.innerHTML = renderInspection(inspState.id, inspState.year);
 }
 
 function showDetail(id){
@@ -661,7 +1281,9 @@ function showDetail(id){
         <div class="ic-label">Wastebin Owner</div>
         <div class="ic-value">${bin.binOwner}</div>
       </div>
-    </div>`;
+    </div>
+    <div id="bin-admin-bar">${binAdminBarHtml(id)}</div>
+    <div id="insp-box">${renderInspection(id)}</div>`;
 
   showPage('pg-detail');
 }
@@ -818,6 +1440,7 @@ function populateRegistryFilters(){
   const areaSelect = document.getElementById('filter-area');
   const ownerSelect = document.getElementById('filter-owner');
   const {colors, areas, owners} = getUniqueOptions();
+  [colorSelect, areaSelect, ownerSelect].forEach(sel=>{ const keep = sel.value; while(sel.options.length > 1) sel.remove(1); sel.dataset.keep = keep; });
 
   for(const color of colors){
     const opt=document.createElement('option');
@@ -839,6 +1462,7 @@ function populateRegistryFilters(){
     opt.textContent=owner;
     ownerSelect.appendChild(opt);
   }
+  [colorSelect, areaSelect, ownerSelect].forEach(sel=>{ if(sel.dataset.keep && Array.from(sel.options).some(o=>o.value === sel.dataset.keep)) sel.value = sel.dataset.keep; });
 }
 
 function renderStandbyStats(){
@@ -1099,7 +1723,7 @@ function changeRegistryPage(page){
 
 // ---- Mulai: ambil data dulu, baru tampilkan ----
 (function boot(){
-  const run=()=>loadBins().then(()=>{ initHomeStats(); handleDeepLink(); });
+  const run=()=>{ authLoad(); return loadBins().then(()=>{ initHomeStats(); handleDeepLink(); refreshAuthUI(); }); };
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',run); else run();
 })();
 </script>
