@@ -394,6 +394,11 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
 .standby-chip.yellow{background:#FEF8E6;color:#8A6400;border-color:rgba(138,100,0,.08)}
 .standby-chip.red{background:#FEECEC;color:#C0392B;border-color:rgba(192,57,43,.08)}
 .standby-chip.blue{background:#EAF3FE;color:#1A5276;border-color:rgba(23,94,148,.08)}
+/* Desktop: daftar bin memanjang sampai dasar kartu */
+@media (min-width:821px){
+  :has(> #registry-list){display:flex;flex-direction:column}
+  #registry-list{flex:1 1 0;min-height:420px;max-height:none;align-content:start}
+}
 </style>
 </head>
 <body>
@@ -522,10 +527,6 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
       </div>
     </div>
 
-    <div class="search-card" id="login-card">
-      <div class="search-label">Staff Login</div>
-    </div>
-
  <div class="footer-note">
       Waste Bin Indentification System - Updated June 2026<br>
       </div>
@@ -642,7 +643,7 @@ function showDataStatus(msg, kind){
 }
 
 async function loadBins(){
-  showDataStatus('Memuat data dari spreadsheet…', 'info');
+  showDataStatus('Sedang Memuat data…', 'info');
   try{
     const sep = DATA_API_URL.includes('?') ? '&' : '?';
     const res = await fetch(DATA_API_URL + sep + '_t=' + Date.now(), {cache:'no-store'});
