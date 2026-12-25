@@ -643,7 +643,7 @@ function showDataStatus(msg, kind){
 }
 
 async function loadBins(){
-  showDataStatus('Sedang Memuat data…', 'info');
+  showDataStatus('Memuat data dari spreadsheet…', 'info');
   try{
     const sep = DATA_API_URL.includes('?') ? '&' : '?';
     const res = await fetch(DATA_API_URL + sep + '_t=' + Date.now(), {cache:'no-store'});
@@ -1012,16 +1012,17 @@ function openBinForm(mode, id){
   openSheet(edit ? 'Edit Bin' : 'Add New Bin',
     edit ? 'The bin code cannot be changed because its QR code is already printed.' : 'Suggestions come from existing data. Type a new value if needed.', `
     <div class="fld"><label for="bf-kode">Bin code</label><input id="bf-kode" value="${esc(edit ? id : '')}" ${edit ? 'readonly' : 'placeholder="e.g. 12-A"'} autocapitalize="characters" spellcheck="false"></div>
+    <div class="sheet-note" id="bf-hint" style="display:none"></div>
     <div class="row2">
       <div class="fld"><label for="bf-no">Location No.</label><input id="bf-no" type="number" inputmode="numeric" min="0" list="dl-no" value="${esc(b.no)}"></div>
       <div class="fld"><label for="bf-warna">Color</label><select id="bf-warna">${WARNA_LIST.map(w=>`<option ${w===b.warna?'selected':''}>${w}</option>`).join('')}</select></div>
     </div>
-    <div class="fld"><label for="bf-main">Main area</label><input id="bf-main" list="dl-main" value="${esc(b.main)}"></div>
-    <div class="fld"><label for="bf-owner">Area owner</label><input id="bf-owner" list="dl-owner" value="${esc(b.owner)}"></div>
-    <div class="fld"><label for="bf-specific">Specific area</label><input id="bf-specific" list="dl-specific" value="${esc(b.specific)}"></div>
+    <div class="fld"><label for="bf-main">Main area</label>${pickField('bf-main', o.main, b.main)}</div>
+    <div class="fld"><label for="bf-owner">Area owner</label>${pickField('bf-owner', o.owner, b.owner)}</div>
+    <div class="fld"><label for="bf-specific">Specific area</label>${pickField('bf-specific', o.specific, b.specific)}</div>
     <div class="row2">
-      <div class="fld"><label for="bf-binowner">Waste bin owner</label><input id="bf-binowner" list="dl-binowner" value="${esc(b.binOwner)}"></div>
-      <div class="fld"><label for="bf-ukuran">Type / size</label><input id="bf-ukuran" list="dl-ukuran" value="${esc(b.ukuran)}"></div>
+      <div class="fld"><label for="bf-binowner">Waste bin owner</label>${pickField('bf-binowner', o.binOwner, b.binOwner)}</div>
+      <div class="fld"><label for="bf-ukuran">Type / size</label>${pickField('bf-ukuran', o.ukuran, b.ukuran)}</div>
     </div>
     <label class="chk"><input type="checkbox" id="bf-b3" ${b.b3 ? 'checked' : ''}> Hazardous waste (B3)</label>
     ${dl('dl-no', o.no)}${dl('dl-main', o.main)}${dl('dl-owner', o.owner)}${dl('dl-specific', o.specific)}${dl('dl-binowner', o.binOwner)}${dl('dl-ukuran', o.ukuran)}
@@ -1032,6 +1033,69 @@ function openBinForm(mode, id){
     </div>`);
   document.getElementById('bf-warna').addEventListener('change', ()=>{ document.getElementById('bf-b3').checked = document.getElementById('bf-warna').value === 'Red'; });
   if(!edit) document.getElementById('bf-no').addEventListener('change', binNoChanged);
+  document.getElementById('bf-main').closest('#sheet-body').onchange = e => {
+    if(['bf-main','bf-owner','bf-specific'].includes(e.target.id)) areaChanged(e.target.id);
+  };
+}
+// Dropdown dengan semua pilihan + opsi mengetik nilai baru
+function pickField(id, list, value){
+  const all = (value && !list.includes(value)) ? [value, ...list] : list;
+  return `<select id="${id}" onchange="pickNew(this)">${value ? '' : '<option value="">Choose…</option>'}${all.map(v=>`<option value="${esc(v)}" ${v===value?'selected':''}>${esc(v)}</option>`).join('')}<option value="__new">＋ Type a new value…</option></select>`;
+}
+function pickNew(sel){
+  if(sel.value !== '__new') return;
+  const inp = document.createElement('input');
+  inp.id = sel.id; inp.maxLength = 40; inp.placeholder = 'Type a new value';
+  sel.replaceWith(inp); inp.focus();
+}
+// Main area -> owner otomatis, daftar specific area ikut menyesuaikan
+function fieldVal(id){ const el = document.getElementById(id); return el ? el.value.trim() : ''; }
+function realBins(){ return Object.keys(BINS).filter(k=>!k.toUpperCase().startsWith('STANDBY-')).map(k=>Object.assign({kode:k}, BINS[k])); }
+function byCount(rows, f){
+  const c = {};
+  rows.forEach(r=>{ if(r[f]) c[r[f]] = (c[r[f]] || 0) + 1; });
+  return Object.keys(c).sort((a,b)=>c[b]-c[a]);
+}
+function areaChanged(id){
+  const all = realBins(), rows = all.filter(r=>r.main === fieldVal('bf-main'));
+  const set = (el, list, value) => { document.getElementById(el).outerHTML = pickField(el, list, value); };
+  if(rows.length && id === 'bf-main'){
+    const owners = byCount(rows, 'owner');
+    set('bf-owner', [...new Set([...owners, ...binOptionLists().owner])], owners[0] || '');
+  }
+  if(rows.length && id !== 'bf-specific'){
+    const mine = rows.filter(r=>r.owner === fieldVal('bf-owner'));
+    const list = byCount(mine.length ? mine : rows, 'specific').sort();
+    set('bf-specific', list, list.length === 1 ? list[0] : '');
+  }
+  updateHint();
+}
+// Info kode terakhir & kode berikutnya per nomor lokasi
+function updateHint(){
+  const box = document.getElementById('bf-hint'), kodeEl = document.getElementById('bf-kode');
+  if(!box || !kodeEl || kodeEl.readOnly) return;
+  const main = fieldVal('bf-main'), owner = fieldVal('bf-owner'), spec = fieldVal('bf-specific');
+  box.style.display = main ? 'block' : 'none';
+  if(!main) return;
+  const all = realBins(), groups = {};
+  all.filter(r=>r.main === main && (!owner || r.owner === owner) && (!spec || r.specific === spec)).forEach(r=>{
+    const m = r.kode.match(/^(\d+)-([A-Z]+)$/i); if(!m) return;
+    const g = groups[m[1]], L = m[2].toUpperCase();
+    if(!g || L.length > g.L.length || (L.length === g.L.length && L > g.L)) groups[m[1]] = {L, spec:r.specific};
+  });
+  const nextL = L => L.endsWith('Z') ? (L.length === 1 ? 'AA' : String.fromCharCode(L.charCodeAt(0)+1) + 'A') : L.slice(0,-1) + String.fromCharCode(L.charCodeAt(L.length-1)+1);
+  const use = (kode, no) => `<button type="button" class="btn btn-ghost" onclick="useCode('${kode}',${no})">Use ${kode}</button>`;
+  const nos = Object.keys(groups).sort((a,b)=>a-b);
+  if(!nos.length){
+    const no = Math.max(0, ...all.map(r=>Number(r.no) || 0)) + 1;
+    box.innerHTML = `No bins here yet. New location: ${use(no + '-A', no)}`;
+    return;
+  }
+  box.innerHTML = nos.map(n=>`<div style="margin:4px 0">${esc(groups[n].spec)}: last code <b>${n}-${groups[n].L}</b> ${use(n + '-' + nextL(groups[n].L), n)}</div>`).join('');
+}
+function useCode(kode, no){
+  document.getElementById('bf-kode').value = kode;
+  document.getElementById('bf-no').value = no;
 }
 function binNoChanged(){
   const n = Number(document.getElementById('bf-no').value);
@@ -1042,6 +1106,7 @@ function binNoChanged(){
     [['bf-main','main'],['bf-owner','owner'],['bf-specific','specific']].forEach(([el,f])=>{
       const inp = document.getElementById(el); if(!inp.value) inp.value = m[f];
     });
+    updateHint();
   }
   const kodeEl = document.getElementById('bf-kode');
   if(!kodeEl.value){
