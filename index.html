@@ -407,7 +407,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
     <div class="hdr-right">
       <div class="tag">PPLI - Waste Management</div>
       <div class="sys"> Digital Waste Bin Directory</div>
-      <button id="staff-chip" class="staff-chip hidden" onclick="staffChipClick()"></button>
+      <button id="staff-chip" class="staff-chip" onclick="staffChipClick()">🔒 Staff Login</button>
     </div>
   </div>
 
@@ -427,6 +427,10 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
       <div class="hero-stats" style="margin-top: 0;">
        
       </div>
+    </div>
+
+    <div class="search-card" id="login-card">
+      <div class="search-label">Staff Login</div>
     </div>
 
     <div class="search-card">
@@ -596,7 +600,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
 //  Data bin dibaca langsung dari sheet "Bins" setiap halaman dibuka.
 //  Mengubah data = ubah di spreadsheet, tidak perlu mengedit file ini.
 // =====================================================================
-const DATA_API_URL = 'https://script.google.com/macros/s/AKfycbxb55PmAEHbObT8cDz8CT5jILlJdgMqC4XpnVkqpX25OADSLraIaGPFDk7JFquPRQozrQ/exec';
+const DATA_API_URL = 'https://script.google.com/macros/s/AKfycbziCgUYsVl0lvcgiUCj1rfJRnoMa2ddqxvV24To94iSWzzKIf9yPtyQ1o4ntepI3ZFIAw/exec';
 const DATA_CACHE_KEY = 'wastebin_bins_cache_v1';
 let BINS = {};
 let DATA_SOURCE = 'none';
@@ -1063,6 +1067,36 @@ async function saveBin(mode){
   }catch(e){ sheetBusy('bf-btn', false); if(!e.silent) sheetMsg(e.message); }
 }
 
+// ---------- login card on home ----------
+function renderLoginCard(){
+  const el = document.getElementById('login-card');
+  if(!el) return;
+  if(AUTH){
+    el.innerHTML = `<div class="search-label">Signed in as ${esc(AUTH.name)} (${esc(AUTH.role)})</div>
+      <button type="button" class="btn btn-primary btn-block" onclick="openStaffMenu()">${isAdmin() ? 'Open admin menu' : 'Open staff menu'}</button>`;
+    return;
+  }
+  el.innerHTML = `<div class="search-label">🔒 Staff Login</div>
+    <form onsubmit="doCardLogin(event)">
+      <div class="fld"><label for="cd-user">Username</label><input id="cd-user" autocomplete="username" autocapitalize="none" spellcheck="false" required></div>
+      <div class="fld"><label for="cd-pin">PIN</label><input id="cd-pin" type="password" autocomplete="current-password" required></div>
+      <div class="sheet-msg" id="cd-msg" role="alert"></div>
+      <button type="submit" class="btn btn-primary btn-block" id="cd-btn">Log in</button>
+    </form>`;
+}
+async function doCardLogin(e){
+  e.preventDefault();
+  const u = document.getElementById('cd-user').value.trim(), p = document.getElementById('cd-pin').value;
+  const msg = document.getElementById('cd-msg');
+  msg.textContent = ''; sheetBusy('cd-btn', true, 'Signing in…');
+  try{
+    const r = await staffApi('login', {username:u, pin:p});
+    AUTH = {token:r.token, username:r.user.username, name:r.user.name, role:r.user.role, exp: Date.now() + r.expiresIn*1000 - 60000};
+    STAFF_ENABLED = true; authSave(); refreshAuthUI(); toast('Welcome, ' + AUTH.name);
+  }catch(err){ sheetBusy('cd-btn', false); msg.textContent = err.message; }
+}
+renderLoginCard();
+
 // ---------- admin tools ----------
 let LISTS = {ukuran:[], warna:[], kondisi:[]};
 let adminRows = [];
@@ -1207,7 +1241,7 @@ function binAdminBarHtml(id){
 function refreshAuthUI(){
   const chip = document.getElementById('staff-chip');
   if(chip){
-    chip.classList.toggle('hidden', !STAFF_ENABLED);
+    renderLoginCard();
     chip.innerHTML = AUTH ? `<span class="dot"></span>${esc(AUTH.name)} · ${isAdmin() ? 'Admin' : 'Inspector'}` : '🔒 Staff Login';
   }
   const ab = document.getElementById('admin-bar');
