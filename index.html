@@ -36,7 +36,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
   display:flex;align-items:center;
   max-width:200px;
 }
-.hdr-logo img{height:28px;width:auto;display:block;object-fit:contain}
+.hdr-logo img{height:clamp(28px,5vw,44px);width:auto;display:block;object-fit:contain}
 .hdr-right{text-align:right}
 .hdr-right .tag{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.5);margin-bottom:2px}
 .hdr-right .sys{font-size:13px;font-weight:600;color:#fff;letter-spacing:.02em}
@@ -61,7 +61,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
   border-radius:7px;padding:5px 9px;
   display:flex;align-items:center;flex:1;max-width:170px;
 }
-.hdr-detail-logo img{height:24px;width:auto;object-fit:contain;display:block}
+.hdr-detail-logo img{height:clamp(24px,4.5vw,38px);width:auto;object-fit:contain;display:block}
 .hdr-detail-meta{text-align:right;flex:1}
 .hdr-detail-meta h1{font-size:13px;font-weight:600;color:#fff}
 .hdr-detail-meta p{font-size:10px;color:rgba(255,255,255,.5);margin-top:1px}
@@ -399,6 +399,16 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
   :has(> #registry-list){display:flex;flex-direction:column}
   #registry-list{flex:1 1 0;min-height:420px;max-height:none;align-content:start}
 }
+/* Header putih: logo tampil penuh tanpa kotak */
+.hdr,.hdr-detail{background:#fff}
+.hdr-logo,.hdr-detail-logo{background:none;padding:0;max-width:none;min-width:0;flex:0 1 auto}
+.hdr-logo img{width:clamp(170px,32vw,360px);height:auto;max-width:100%}
+.hdr-detail-logo img{width:clamp(150px,30vw,320px);height:auto;max-width:100%}
+.hdr-right .tag,.hdr-detail-meta p{color:#5B6B7F}
+.hdr-right .sys,.hdr-detail-meta h1{color:#0F2942}
+.hdr .staff-chip{background:#0F2942;border-color:#0F2942;color:#fff}
+.hdr-back{border-color:rgba(15,41,66,.25)}
+.hdr-back svg{stroke:#0F2942}
 </style>
 </head>
 <body>
