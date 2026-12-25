@@ -399,16 +399,22 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
   :has(> #registry-list){display:flex;flex-direction:column}
   #registry-list{flex:1 1 0;min-height:420px;max-height:none;align-content:start}
 }
-/* Header putih: logo tampil penuh tanpa kotak */
-.hdr,.hdr-detail{background:#fff}
+/* Header dua warna: putih di balik logo, garis teal, lalu navy */
+.hdr{--edge:calc(clamp(170px,32vw,360px) + 52px)}
+.hdr-detail{--edge:calc(clamp(150px,30vw,320px) + 98px)}
+.hdr,.hdr-detail{background:linear-gradient(105deg,#fff var(--edge),#14B8A6 var(--edge),#14B8A6 calc(var(--edge) + 7px),#0F2942 calc(var(--edge) + 7px),#1A3F63 100%)}
 .hdr-logo,.hdr-detail-logo{background:none;padding:0;max-width:none;min-width:0;flex:0 1 auto}
 .hdr-logo img{width:clamp(170px,32vw,360px);height:auto;max-width:100%}
 .hdr-detail-logo img{width:clamp(150px,30vw,320px);height:auto;max-width:100%}
-.hdr-right .tag,.hdr-detail-meta p{color:#5B6B7F}
-.hdr-right .sys,.hdr-detail-meta h1{color:#0F2942}
-.hdr .staff-chip{background:#0F2942;border-color:#0F2942;color:#fff}
+.hdr-right .tag,.hdr-detail-meta p{color:rgba(255,255,255,.65)}
 .hdr-back{border-color:rgba(15,41,66,.25)}
 .hdr-back svg{stroke:#0F2942}
+@media (max-width:560px){
+  .hdr-right{max-width:110px}
+  .hdr-right .tag{display:none}
+  .hdr-right .sys{font-size:11px}
+  .hdr-detail-meta{display:none}
+}
 </style>
 </head>
 <body>
