@@ -1033,6 +1033,10 @@ function openBinForm(mode, id){
     </div>`);
   document.getElementById('bf-warna').addEventListener('change', ()=>{ document.getElementById('bf-b3').checked = document.getElementById('bf-warna').value === 'Red'; });
   if(!edit) document.getElementById('bf-no').addEventListener('change', binNoChanged);
+  if(!edit) document.getElementById('bf-kode').addEventListener('input', e=>{
+    const m = e.target.value.trim().match(/^(\d+)-/);
+    if(m) document.getElementById('bf-no').value = m[1];
+  });
   document.getElementById('bf-main').closest('#sheet-body').onchange = e => {
     if(['bf-main','bf-owner','bf-specific'].includes(e.target.id)) areaChanged(e.target.id);
   };
@@ -1086,6 +1090,8 @@ function updateHint(){
   const nextL = L => L.endsWith('Z') ? (L.length === 1 ? 'AA' : String.fromCharCode(L.charCodeAt(0)+1) + 'A') : L.slice(0,-1) + String.fromCharCode(L.charCodeAt(L.length-1)+1);
   const use = (kode, no) => `<button type="button" class="btn btn-ghost" onclick="useCode('${kode}',${no})">Use ${kode}</button>`;
   const nos = Object.keys(groups).sort((a,b)=>a-b);
+  const noEl = document.getElementById('bf-no'), typed = kodeEl.value.trim().match(/^(\d+)-/);
+  noEl.value = typed ? typed[1] : nos.length === 1 ? nos[0] : !nos.length ? Math.max(0, ...all.map(r=>Number(r.no) || 0)) + 1 : '';
   if(!nos.length){
     const no = Math.max(0, ...all.map(r=>Number(r.no) || 0)) + 1;
     box.innerHTML = `No bins here yet. New location: ${use(no + '-A', no)}`;
